@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Bertumen — Sports Strategy & Salary Cap</title>
+<meta name="description" content="Josh Bertumen — Sports strategy analyst with expertise in NFL and NHL salary cap research, contract modeling, and executive consulting.">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0a1628;
+  --navy-mid: #142238;
+  --navy-light: #1e3354;
+  --gold: #c9a84c;
+  --gold-light: #e8c76a;
+  --ice: #f0f6fa;
+  --text-primary: #0a1628;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --bg: #f7f9fc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --border-hover: #b8c8dc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 22, 40, 0.97);
+  backdrop-filter: blur(8px);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.nav-logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: -0.2px;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+  font-weight: 500;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(30,51,84,0.8) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  color: white;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.15s, transform 0.1s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(201,168,76,0.5);
+  color: var(--gold-light);
+}
+
+.hero-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-tag {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* SECTIONS */
+section {
+  padding: 5rem 2rem;
+}
+
+.section-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+/* JOURNEY SECTION */
+#journey { background: var(--white); }
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.15));
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 2.5rem 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -0.45rem;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.timeline-org {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.timeline-role {
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+/* EXPERTISE SECTION */
+#expertise { background: var(--ice); }
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.expertise-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.expertise-card:hover {
+  box-shadow: 0 4px 16px rgba(10,22,40,0.08);
+  border-color: var(--border-hover);
+}
+
+.exp-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.exp-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.exp-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.exp-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.exp-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* WORK SECTION */
+#work { background: var(--white); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.work-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card:hover {
+  box-shadow: 0 4px 16px rgba(10,22,40,0.08);
+  border-color: var(--border-hover);
+}
+
+.work-card.featured {
+  border-color: rgba(201,168,76,0.4);
+  background: linear-gradient(135deg, white 80%, rgba(201,168,76,0.04));
+}
+
+.work-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.work-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.work-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.work-status {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.status-done { background: #e8f8ee; color: #1a6b40; }
+.status-active { background: #e8edf8; color: #1a3a7a; }
+.status-soon { background: #fff8e8; color: #7a5c1e; }
+
+/* LEAGUES SECTION */
+#leagues { background: var(--navy); }
+
+#leagues .section-title { color: white; }
+#leagues .section-sub { color: rgba(255,255,255,0.6); }
+#leagues .section-eyebrow { color: var(--gold); }
+
+.leagues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.league-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.league-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(201,168,76,0.3);
+}
+
+.league-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.league-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+
+.league-points {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.league-point {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  padding-left: 12px;
+  position: relative;
+}
+
+.league-point::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* CONTACT SECTION */
+#contact { background: var(--ice); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.contact-left p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.contact-link:hover { color: var(--gold); }
+
+.contact-link-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-link-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-right {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 2rem;
+  color: white;
+}
+
+.contact-right h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.contact-right p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.interests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.interest-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+}
+
+.interest-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+footer p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+
+footer a { color: rgba(201,168,76,0.7); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  section { padding: 3.5rem 1.25rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { padding: 80px 1.25rem 3rem; min-height: 90vh; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Josh <span>Bertumen</span></div>
+  <ul class="nav-links">
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#leagues">Leagues</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Sports Strategy & Salary Cap</div>
+    <h1>Building toward<br>the <em>front office.</em></h1>
+    <p class="hero-sub">
+      Strategy analyst with experience across the NFLPA, NFL League Office, and Kraft Analytics Group. 
+      Focused on salary cap architecture, CBA mechanics, and contract research across the NHL and NFL.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        View my work
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Get in touch
+      </a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">Salary Cap Research</span>
+      <span class="hero-tag">CBA Analysis</span>
+      <span class="hero-tag">Contract Modeling</span>
+      <span class="hero-tag">Sports Strategy Consulting</span>
+      <span class="hero-tag">NHL · NFL · WNBA</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-inner">
+    <div class="section-eyebrow">Background</div>
+    <h2 class="section-title">Professional journey</h2>
+    <p class="section-sub">Every step has been intentional — building toward a salary cap role in professional sports through hands-on experience across league offices, consulting, and independent research.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Dec 2024 — Present</div>
+        <div class="timeline-org">Kraft Analytics Group</div>
+        <div class="timeline-role">Strategy Analyst, Sports Consulting</div>
+        <div class="timeline-desc">Delivers consulting projects across NHL, NBA, WNBA, and NFL organizations, leveraging quantitative modeling and market research to support business and executive strategy. Direct collaboration with CEO on all client engagements. 10+ completed deliverables spanning ticket strategy, partnership valuation, salary restructure frameworks, and market opportunity research.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2024 — Feb 2025</div>
+        <div class="timeline-org">National Football League</div>
+        <div class="timeline-role">Statistics Team, Game Statistics & Information Systems</div>
+        <div class="timeline-desc">Live-monitored all NFL games validating statistical accuracy across a full regular season. Tracked player participation, roster verifications, and play-by-play data for contract and scouting use. Established relationships with Player Personnel and Management Council, developing contextual understanding of how statistical data connects to cap decisions.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2023 — Apr 2024</div>
+        <div class="timeline-org">NFL Players Association</div>
+        <div class="timeline-role">Salary Cap & Agent Administration Intern</div>
+        <div class="timeline-desc">Prepared contract valuations and comparables used in live player negotiations. Tracked daily transaction wires and assisted on certified agent matters. Built a comprehensive post-Paragraph 25 addendum template standardizing contract language across all 32 NFL teams. Developed deep working knowledge of the NFL CBA system.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jul 2023</div>
+        <div class="timeline-org">Boston Bruins</div>
+        <div class="timeline-role">Development Camp Referee</div>
+        <div class="timeline-desc">Individually officiated the team scrimmage portion of the Boston Bruins Summer Prospect Development Camp. USA Hockey Level 4 Referee across youth, private school, adult, and select professional tournaments since 2017.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Sep 2022 — Dec 2022</div>
+        <div class="timeline-org">FK Austria Wien</div>
+        <div class="timeline-role">Strategy Consulting Competition — 1st Place</div>
+        <div class="timeline-desc">Led market and analytical research for a strategy consulting competition through Bentley University's Vienna study abroad program. Focused on sustainable revenue and B2B development for the Austrian football club. First-place finish.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2020 — 2024</div>
+        <div class="timeline-org">Bentley University</div>
+        <div class="timeline-role">BS Economics & Finance · Master's in Finance</div>
+        <div class="timeline-desc">Completed both undergraduate and graduate degrees with a 3.69 GPA. Advanced Standing program enabled accelerated completion of master's coursework. Relevant focus areas: financial modeling, negotiations, mergers and acquisitions, corporate finance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-inner">
+    <div class="section-eyebrow">What I do</div>
+    <h2 class="section-title">Areas of expertise</h2>
+    <p class="section-sub">A foundation in salary cap mechanics built across internships, independent research, and sports consulting — applied to both the personnel and business sides of professional sports.</p>
+
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+        </div>
+        <div class="exp-title">Salary cap research</div>
+        <div class="exp-desc">Deep CBA knowledge across the NFL and NHL. New CBA mechanics, contract structuring, LTIR strategy, offer sheets, retained salary, buyout analysis, and performance bonus architecture.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">NFL CBA</span>
+          <span class="exp-tag">NHL CBA</span>
+          <span class="exp-tag">LTIR</span>
+          <span class="exp-tag">Offer sheets</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="exp-title">Contract modeling</div>
+        <div class="exp-desc">Developed contract frameworks for NFL free agents that directly shaped final deal structures. Authored player pitch materials for Top 50 draft prospects delivered to players and families. Independent contract advisory tool covering both leagues.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Contract comparables</span>
+          <span class="exp-tag">Valuations</span>
+          <span class="exp-tag">P25 addenda</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="exp-title">Quantitative strategy</div>
+        <div class="exp-desc">Data-driven consulting across pricing strategy, partnership valuation, market opportunity modeling, and organizational research. Client deliverables presented to C-suite and ownership groups across NHL, NBA, WNBA, and NFL organizations.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">R / R-Shiny</span>
+          <span class="exp-tag">Tableau</span>
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="exp-title">Executive advisory</div>
+        <div class="exp-desc">Delivered insights and defended analyses to 6+ C-suite groups via live readouts at KAGR. Weekly strategy syncs with KAGR CEO. Capable of translating complex data into clear, decision-oriented communication for senior stakeholders.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">C-suite readouts</span>
+          <span class="exp-tag">Storytelling</span>
+          <span class="exp-tag">Stakeholder management</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="exp-title">Market research</div>
+        <div class="exp-desc">Segmentation analysis, fanbase growth modeling, survey programming, and competitive benchmarking for sports organizations across multiple leagues. Developed market star-power model and partnership rate card frameworks.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">Segmentation</span>
+          <span class="exp-tag">Survey analysis</span>
+          <span class="exp-tag">Opportunity modeling</span>
+        </div>
+      </div>
+
+      <div class="expertise-card">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="exp-title">CBA analysis</div>
+        <div class="exp-desc">Synthesized niche CBA mechanics from primary sources including NFLPA internship, 32 Thoughts, Andrew Brandt's Business of Sports, and direct conversations with league cap executives and GMs at the NHL and NFL Combine.</div>
+        <div class="exp-tags">
+          <span class="exp-tag">New NHL CBA 2026</span>
+          <span class="exp-tag">NFL CBA</span>
+          <span class="exp-tag">WNBA CBA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-eyebrow">Portfolio</div>
+    <h2 class="section-title">Independent work</h2>
+    <p class="section-sub">Projects built outside of formal roles — demonstrating self-directed cap expertise and technical capability to front office decision-makers.</p>
+
+    <div class="work-grid">
+      <div class="work-card featured">
+        <div class="work-type">Independent · NFL</div>
+        <div class="work-title">NFL Kickoff Rule Analysis Platform</div>
+        <div class="work-desc">R-Shiny platform analyzing 10+ metrics across every kick return in the 2024-25 NFL season. Expanding to 2025-26 with individual focus on contract guarantees, market impact, and implications for future rookie draft classes.</div>
+        <span class="work-status status-active">Active</span>
+      </div>
+
+      <div class="work-card">
+        <div class="work-type">NFLPA Internship · NFL</div>
+        <div class="work-title">Leaguewide NFL Contract Addendum Template</div>
+        <div class="work-desc">Constructed a comprehensive team-by-team contract template highlighting unique post-Paragraph 25 addenda across all 32 NFL teams. Built for use in future contract negotiations and CBA analysis.</div>
+        <span class="work-status status-done">Completed</span>
+      </div>
+
+      <div class="work-card">
+        <div class="work-type">Pro bono · NFL Agency</div>
+        <div class="work-title">NFL Free Agent Contract Framework</div>
+        <div class="work-desc">Developed multi-scenario contract concepts tailored to each suitor for a mid-tier NFL free agent client. The framework directly shaped the structure of the player's signed contract.</div>
+        <span class="work-status status-done">Completed</span>
+      </div>
+
+      <div class="work-card">
+        <div class="work-type">Pro bono · NFL Agency</div>
+        <div class="work-title">NFL Draft Prospect Pitch Decks</div>
+        <div class="work-desc">Authored earnings roadmap and value proposition materials for two Top 50 2026 NFL Draft prospects. Slides delivered directly to both players and their families ahead of draft selection.</div>
+        <span class="work-status status-done">Completed</span>
+      </div>
+
+      <div class="work-card featured">
+        <div class="work-type">Independent · NHL + NFL</div>
+        <div class="work-title">NFL & NHL Contract Advisory Tool</div>
+        <div class="work-desc">Independent contract modeling framework mapping key metrics, comparables, and CBA mechanics across both the NFL and NHL. Reviewed and refined with feedback from team-side cap executives and an NFL agent.</div>
+        <span class="work-status status-active">Ongoing</span>
+      </div>
+
+      <div class="work-card">
+        <div class="work-type">In development · NHL</div>
+        <div class="work-title">NHL Salary Cap Model</div>
+        <div class="work-desc">Building a robust NHL cap model covering ELC structures, RFA/UFA projections, offer sheet analysis, LTIR utilization, new CBA term limit implications, and cap trajectory modeling through the new collective bargaining agreement.</div>
+        <span class="work-status status-soon">In development</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAGUES -->
+<section id="leagues">
+  <div class="section-inner">
+    <div class="section-eyebrow">League exposure</div>
+    <h2 class="section-title">Cross-league background</h2>
+    <p class="section-sub">Formal experience and active research across four professional leagues — with the ability to draw structural and analytical comparisons between different CBA systems.</p>
+
+    <div class="leagues-grid">
+      <div class="league-card">
+        <div class="league-name">NFL</div>
+        <div class="league-desc">Deepest formal experience — NFLPA salary cap internship, NFL League Office, and ongoing independent research.</div>
+        <div class="league-points">
+          <div class="league-point">NFLPA salary cap internship — contract valuations, comparables, P25 addenda</div>
+          <div class="league-point">NFL League Office — game statistics, player personnel relationships</div>
+          <div class="league-point">NFL Combine attended 3x · MIT Sloan 2x</div>
+          <div class="league-point">Independent kickoff rule analysis platform</div>
+        </div>
+      </div>
+
+      <div class="league-card">
+        <div class="league-name">NHL</div>
+        <div class="league-desc">Deep CBA knowledge built through NFLPA crossover, 32 Thoughts, and direct conversations with GMs and cap executives at the Combine.</div>
+        <div class="league-points">
+          <div class="league-point">NHL Combine attended 2025 and 2026</div>
+          <div class="league-point">New CBA (Sept 2026) — variance rule, bonus cap, playoff enforcement, term limits</div>
+          <div class="league-point">Active KAGR consulting engagements with NHL organizations</div>
+          <div class="league-point">Pro bono work expanding to NHL agency side</div>
+        </div>
+      </div>
+
+      <div class="league-card">
+        <div class="league-name">WNBA</div>
+        <div class="league-desc">Growing experience through KAGR client work and independent study of WNBA CBA mechanics and cross-league structural parallels.</div>
+        <div class="league-points">
+          <div class="league-point">KAGR consulting engagement with a WNBA organization</div>
+          <div class="league-point">WNBA CBA research — cross-league transfer from NFL and NBA knowledge base</div>
+          <div class="league-point">Delivered market opportunity and strategy work to WNBA President level</div>
+        </div>
+      </div>
+
+      <div class="league-card">
+        <div class="league-name">NBA</div>
+        <div class="league-desc">Business-side exposure through KAGR client engagements spanning NBA ownership and organizational strategy.</div>
+        <div class="league-points">
+          <div class="league-point">KAGR engagements with NBA ownership and C-suite stakeholders</div>
+          <div class="league-point">Ticket pricing, partnership valuation, and market research</div>
+          <div class="league-point">Cross-league market star-power model development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2 class="section-title">Let's connect</h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>I'm actively building toward a salary cap or hockey/football operations role in the NHL, NFL, or WNBA. Whether you're a front office executive, agent, or analyst in the space — I'm always open to conversations about cap strategy, projects, or opportunities.</p>
+        <p>If you're looking for a resource on NFL or NHL CBA mechanics, contract research, or analytical support — reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:joshzbertumen@gmail.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            </div>
+            joshzbertumen@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/joshbertumen" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            linkedin.com/in/joshbertumen
+          </a>
+          <a href="tel:5088016274" class="contact-link">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            (508) 801-6274
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <h3>Open to</h3>
+        <p>Currently exploring opportunities and conversations across multiple fronts in professional sports.</p>
+        <div class="interests-list">
+          <div class="interest-item"><div class="interest-dot"></div>Salary cap analyst or hockey operations roles (NHL)</div>
+          <div class="interest-item"><div class="interest-dot"></div>Football administration or cap roles (NFL)</div>
+          <div class="interest-item"><div class="interest-dot"></div>Basketball operations roles (WNBA)</div>
+          <div class="interest-item"><div class="interest-dot"></div>Agency-side cap and contract research (pro bono)</div>
+          <div class="interest-item"><div class="interest-dot"></div>Mentorship conversations with front office executives</div>
+          <div class="interest-item"><div class="interest-dot"></div>Sports strategy consulting engagements</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Josh Bertumen · Foxborough, MA · <a href="mailto:joshzbertumen@gmail.com">joshzbertumen@gmail.com</a> · Built for professional sports.</p>
+</footer>
+
+</body>
+</html>

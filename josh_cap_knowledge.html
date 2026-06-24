@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cap Knowledge Reference — Josh Bertumen</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #142238;
+    --navy-light: #1e3354;
+    --gold: #c9a84c;
+    --gold-light: #e8c76a;
+    --ice: #e8f4f8;
+    --ice-mid: #b8d8e8;
+    --text-primary: #0a1628;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --bg: #f7f9fc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --border-hover: #b8c8dc;
+    --niche-bg: #fff8e8;
+    --niche-border: #c9a84c;
+    --niche-text: #7a5c1e;
+    --new-bg: #e8f8ee;
+    --new-border: #38a169;
+    --new-text: #1a6b40;
+    --core-bg: #f0f4f8;
+    --core-border: #a0aec0;
+    --core-text: #4a5568;
+    --nfl-accent: #2b4b8a;
+    --nhl-accent: #000000;
+    --both-accent: #6b46c1;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  .stats-bar {
+    background: var(--navy-mid);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-num {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .controls {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+  }
+
+  .toggle-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+
+  .toggle-btn:hover { border-color: var(--border-hover); }
+  .toggle-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  .toggle-btn.nfl.active { background: var(--nfl-accent); border-color: var(--nfl-accent); }
+  .toggle-btn.nhl.active { background: var(--navy); border-color: var(--navy); }
+
+  .cat-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-btn {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .cat-btn:hover { border-color: var(--border-hover); color: var(--text-secondary); }
+  .cat-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  .grid {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .card:hover { border-color: var(--border-hover); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card.open { border-color: var(--navy-light); box-shadow: 0 2px 12px rgba(10,22,40,0.1); }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .tag-league-NFL { background: #e8edf8; color: var(--nfl-accent); }
+  .tag-league-NHL { background: #f0f0f0; color: #2d3748; }
+  .tag-league-both { background: #f3eeff; color: var(--both-accent); }
+
+  .tag-niche { background: var(--niche-bg); color: var(--niche-text); border: 1px solid var(--niche-border); }
+  .tag-new { background: var(--new-bg); color: var(--new-text); border: 1px solid var(--new-border); }
+  .tag-core { background: var(--core-bg); color: var(--core-text); }
+
+  .card-chevron {
+    font-size: 16px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .card.open .card-chevron { transform: rotate(180deg); color: var(--navy); }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .card-preview {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .card-detail {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.8;
+  }
+
+  .card.open .card-detail { display: block; }
+
+  .card-detail ul {
+    margin-top: 8px;
+    padding-left: 1.2rem;
+  }
+
+  .card-detail li {
+    margin-bottom: 6px;
+  }
+
+  .card-detail strong { font-weight: 600; }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; padding: 1rem; }
+    header { padding: 1.5rem 1rem; }
+    .controls { padding: 1rem 1rem 0; }
+    .stats-inner { gap: 1rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">Josh Bertumen · Salary Cap Research</div>
+    <h1>NFL &amp; NHL Cap Knowledge</h1>
+    <p>Niche CBA mechanics built through NFLPA, NFL League Office, 32 Thoughts, and independent study.<br>Click any card to expand the full detail.</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num" id="s-total">0</span><span class="stat-label">concepts</span></div>
+    <div class="stat"><span class="stat-num" id="s-niche">0</span><span class="stat-label">niche / edge cases</span></div>
+    <div class="stat"><span class="stat-num" id="s-new">0</span><span class="stat-label">new CBA 2026</span></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="toggle-row" id="league-row"></div>
+  <div class="cat-row" id="cat-row"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const KB = [
+  {
+    league: 'NHL', cat: 'New CBA 2026', badge: 'new',
+    title: '20% variance rule — the structural reset',
+    preview: 'Total comp cannot swing more than 20% from year 1 in any year of the contract. Kills back-end base salary reduction as a buyout escape valve.',
+    detail: `The rule applies to <strong>total compensation (salary + bonus combined)</strong>, measured against year 1 — not year to year. This is the nuance most people miss.<br><br><ul><li>Teams can still shift aggressively between salary-heavy and bonus-heavy within a year — only the total comp band matters</li><li>Kills McAvoy-style structures where base salary drops to $3.75M in late years to create a cheap buyout window — that flexibility is gone</li><li>Setting year 1 total comp strategically determines the absolute dollar range for the entire deal</li><li>Agents push year 1 high for maximum escalation room; teams wanting de-escalation push it low</li><li>Don Sweeney confirmed Boston feels "relatively restrained in terms of year to year movement" — teams are already operationalizing this</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'New CBA 2026', badge: 'new',
+    title: '60% signing bonus cap — Canadian team disadvantage',
+    preview: 'Total signing bonuses across the full contract cannot exceed 60% of total value. Kills Matthews-style structures and permanently disadvantages Canadian teams.',
+    detail: `The rule is cumulative across the full contract — not per season. You can still exceed 60% in a single season; the ceiling is aggregate.<br><br><ul><li>Matthews was ~62.5% — would not be replicable after September 16, 2026</li><li>Canadian teams lose their signing bonus tax advantage permanently — players with US tax domicile no longer benefit from the same bonus engineering</li><li>The playoff bonus exclusion is still intact: bonuses are excluded from individual playoff cap hits — so maximizing allocation within the 60% ceiling reduces playoff exposure simultaneously</li><li>Key loophole: the split between salary and bonus within a given year has no separate limit as long as total comp stays in the 20% band</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'New CBA 2026', badge: 'new',
+    title: 'September 16 deadline — asymmetric negotiating leverage',
+    preview: 'Every RFA deal signed before Sept 16 uses old structure. The hidden urgency behind every NHL negotiation this summer.',
+    detail: `The most underappreciated dynamic of the 2026 offseason.<br><br><ul><li>Agents want old structure for ascending players — the variance rule eliminates back-end escalation that makes long-term deals attractive to young players</li><li>Some teams actually benefit from new rules on certain contract types — the leverage asymmetry is real and not being discussed publicly</li><li>Grandfathered contracts under old structure become more valuable assets that cannot be replicated post-September 16</li><li>Pat Brisson (CAA) has 17 RFAs expiring this summer. JP Barry has 18. Between them, 35 live negotiations all carrying this hidden deadline pressure.</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'New CBA 2026', badge: 'new',
+    title: 'Performance bonus expansion under 35',
+    preview: 'Veterans under 35 now eligible for performance bonuses if they missed significant time. Creates a new prove-it deal market.',
+    detail: `Previously only ELC and 35+ players qualified. New eligibility criteria:<br><br><ul><li>Player must have spent 100+ days on LTIR <strong>or</strong> the final 70+ regular season days on IR</li><li>Must have played in fewer than 2 playoff games</li><li>Must have 400+ NHL games (pension qualification threshold)</li><li>Must sign a 1-year contract</li></ul>Strategic implications: low base + bonus upside + carry overage to future cap space deliberately. Bonuses are excluded from individual playoff cap hits — double benefit if earned during a run.`
+  },
+  {
+    league: 'NHL', cat: 'Signing bonuses', badge: 'niche',
+    title: 'July 1 payment schedule — how structuring actually works',
+    preview: 'Signing bonuses are paid in scheduled July 1 installments — not all at signing. The year-to-year variation is a deliberate design tool.',
+    detail: `This is where structuring creativity lives inside the 20% band.<br><br><ul><li>Teams engineer bonus-heavy vs. salary-heavy years strategically to control cash flow and buyout exposure</li><li>Already-paid bonuses cannot be recovered in a buyout — only remaining <strong>base salary</strong> is divided by the 2/3 or 1/3 formula</li><li>Excluded from individual playoff cap hit — only base salary counts toward the 20-player playoff ceiling</li><li>Acquiring team at the trade deadline: prorated regular season cap hit, but <strong>full cap hit</strong> applies in playoffs. The original team already paid the July 1 bonus — the acquiring team inherits the cap obligation, not the cash obligation.</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'LTIR', badge: 'niche',
+    title: 'LTIR insurance after 30 games — the underutilized tax advantage',
+    preview: 'After 30 games on LTIR, insurance pays the remainder of the contract. The tax write-off on the premium is a real financial advantage most teams leave on the table.',
+    detail: `The real cost to ownership diverges significantly from the cap number:<br><br><ul><li>Teams are required to insure their highest-salary players on long-term contracts</li><li>Once a player reaches 30 games on LTIR, the insurer pays the remaining contract obligations</li><li>The premium itself is a tax write-off — effective cost to ownership is materially lower than the cap hit suggests</li><li>Teams with a tax expert integrated into cap decisions for long-term contract structuring have a structural financial advantage over teams that don't</li><li>New CBA caveat: if the player is expected to return that season, LTIR cap relief is capped at the league average salary (~$3.82M). Full relief only if ruled out for the entire regular season AND playoffs.</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'Waivers', badge: 'niche',
+    title: '9/10 game rule — more consequential under tighter terms',
+    preview: 'Burns a year of arbitration eligibility and UFA clock simultaneously. Under new CBA term limits, each cost-controlled year is worth more.',
+    detail: `<ul><li>The 40th overall NHL game of a player's career burns 1 year of arbitration eligibility and UFA clock</li><li>With max re-sign term at 7 years and FA term at 6 years, RFA years carry more weight than before</li><li>Teams disciplined about 9/10 game decisions are compounding a structural advantage across multiple contract cycles</li><li>Conditioning stint: after 5 straight healthy scratches, team can assign player to a 5-game or 14-day conditioning stint. Team chooses which. Can do this once per season.</li><li>Emergency recall flexibility: Matt Murray example — Leafs recalled him on emergency basis, and only gamedays counted toward his roster time window, giving maximum flexibility on the 10-game threshold</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'Offer sheets', badge: 'niche',
+    title: '1-year offer sheet structure and January 1 extension rule',
+    preview: 'A team can sign an RFA to a 1-year offer sheet at a high AAV, then extend to an 8-year deal after January 1. Draft picks used must be the offering team\'s own.',
+    detail: `<ul><li>Only rule on the structure: the 1-year deal cannot be extended until January 1 of the following year</li><li>Draft pick compensation tiers are unchanged in the new CBA</li><li>Cannot offer sheet a player until they complete their ELC and have played 10+ NHL games in their first professional season</li><li>Draft picks used in an offer sheet must be <strong>your own picks</strong> — cannot use acquired picks for offer sheet compensation</li><li>Emilie Castonguay (Vancouver, former agent) noted teams feel "limited" by the new CBA on loopholes — offer sheets remain one of the few aggressive tools still fully intact</li></ul>`
+  },
+  {
+    league: 'NHL', cat: 'Buyouts', badge: 'niche',
+    title: 'Double retention eliminated — what the market loses',
+    preview: 'Two-team retained salary trades are gone. Single retention still alive and now more valuable than ever.',
+    detail: `<ul><li>Double retention was the primary escape valve for teams stuck with bad long-term contracts — often allowed teams to move a player while retaining 50% and finding a third team to take on another portion</li><li>With it gone, the market for cap dumps has tightened materially — mistakes are stickier</li><li>Single retention (one team retaining up to 50% of cap hit) remains fully available and is now more strategically valuable</li><li>Teams with genuine cap space are now disproportionately valuable trade partners — they can absorb full cap hits that previously required creative retention structures</li><li>The value of cap space as a trade asset has increased as a direct result</li></ul>`
+  },
+  {
+    league: 'NFL', cat: 'VSB', badge: 'niche',
+    title: 'Veteran Salary Benefit — the league subsidy most people miss',
+    preview: 'The league pays the difference between the veteran minimum and rookie minimum. The team gets an experienced player at rookie minimum cap cost.',
+    detail: `One of the most genuinely misunderstood mechanics in the NFL CBA:<br><br><ul><li>Team signs a veteran with 3+ accrued seasons to a 1-year minimum contract</li><li>Only the <strong>rookie minimum</strong> (~$795K) counts against the cap regardless of what the veteran actually earns in cash</li><li>The league pays the difference directly to the player — the team owes nothing additional</li><li>The contract is NOT automatically fully guaranteed — agents fight to add injury protection and roster bonus guarantees with specific trigger dates (usually the day after the final 53-man cutdown)</li><li>Non-obvious leverage in negotiations: the league is already subsidizing the deal, giving agents a credible argument that the team has less financial exposure and should be more willing to add injury protection language</li></ul>`
+  },
+  {
+    league: 'NFL', cat: 'Contract structure', badge: 'core',
+    title: 'Restructures — timing dead cap and the future consequences',
+    preview: 'Converting base salary to a prorated signing bonus creates immediate cap space but accelerates future dead cap risk. The NFL cap game is largely about timing when consequences hit.',
+    detail: `<ul><li>Signing bonus prorates equally across all remaining contract years (maximum 5-year proration window)</li><li>When you restructure, the newly converted bonus spreads across remaining years — creating future dead cap if the player is released or traded before the deal expires</li><li>Voidable years extend the proration window further, reducing current-year cap hit while creating massive dead cap when voided</li><li>The NFL cap management meta is largely about pushing dead cap obligations to future years during a contention window, then absorbing them during a rebuild</li><li>Post-June 1 designation: splits dead cap across two league years instead of one — critical timing lever for releasing veterans with large signing bonus proration remaining</li></ul>`
+  },
+  {
+    league: 'NFL', cat: 'Contract structure', badge: 'niche',
+    title: 'LTBE vs. ULTBE — the incentive structuring art form',
+    preview: 'Likely to be earned counts against this year\'s cap. Unlikely to be earned hits next year\'s cap only if actually earned.',
+    detail: `Structuring incentives is actively negotiated because the financial consequences differ materially:<br><br><ul><li><strong>LTBE</strong>: based on performance the player achieved in the prior year — counts against current cap whether earned or not</li><li><strong>ULTBE</strong>: performance the player did NOT achieve last year — only counts against next year's cap if actually earned</li><li>An agent repping a player coming back from injury specifically wants ULTBE incentives — if the player performs, the team absorbs the overage the following year when they likely have more flexibility</li><li>Teams want to classify incentives as LTBE for cap predictability; agents want ULTBE for client upside</li><li>The league designation process for each incentive is actively negotiated as part of contract finalization — it is not arbitrary</li></ul>`
+  },
+  {
+    league: 'NFL', cat: 'P25 addenda', badge: 'niche',
+    title: 'Post-Paragraph 25 addenda — 32-team variation',
+    preview: 'Everything after Paragraph 25 in the standard player contract varies by team. Offset language, injury protection, and NTC provisions differ across all 32 clubs.',
+    detail: `Built a comprehensive post-P25 addendum template across all 32 NFL teams at the NFLPA:<br><br><ul><li><strong>Offset language</strong>: whether a team can deduct future earnings elsewhere from guaranteed money owed after a cut — one of the most financially significant provisions for player security</li><li><strong>Injury protection clauses</strong>: which injuries trigger continued salary payment and for how long — varies significantly by team</li><li><strong>No-trade / no-cut provisions</strong>: how teams structure these relative to the standard CBA minimum</li><li>Reporting bonuses, workout bonuses, roster bonuses: timing and trigger conditions vary significantly by team culture and negotiating philosophy</li><li>These addendum variations are not publicly disclosed — knowledge of which teams use which clauses is a genuine competitive advantage in negotiations</li></ul>`
+  },
+  {
+    league: 'NFL', cat: 'Contract structure', badge: 'core',
+    title: 'Practical vs. full guarantees — the real negotiation battlefield',
+    preview: 'Most NFL contracts are NOT fully guaranteed. The specific date when injury-only converts to full guarantee is the actual battle.',
+    detail: `<ul><li>Salary guaranteed for injury only: team owes money only if the player is injured when cut</li><li>Salary guaranteed for skill, injury, and cap: fully guaranteed regardless of reason for release</li><li>The guarantee trigger date — when injury-only converts to full guarantee — is typically in March/April of the league year and is actively negotiated</li><li>Agents push the trigger date as late as possible; teams push it as early as possible</li><li>Practical guarantee: the player is so cap-embedded (dead cap consequence of cutting them) that teams won't cut them even without a contractual guarantee — this is distinct from a written guarantee and can evaporate following a restructure that spreads the proration</li></ul>`
+  },
+  {
+    league: 'both', cat: 'Cross-league', badge: 'niche',
+    title: 'NFL vs. NHL — the structural philosophy difference and convergence',
+    preview: 'NFL is dead cap management and restructure creativity. NHL is term and bonus engineering. The new CBA pulls them closer together than ever.',
+    detail: `This crossover understanding is a genuine differentiator in conversations with cap executives from either league:<br><br><ul><li><strong>NFL philosophy</strong>: teams manage dead cap obligations through restructures and voidable years. Cap management is largely about timing when consequences hit relative to your competitive window.</li><li><strong>NHL philosophy</strong>: creativity lived in term (8-year deals reducing AAV significantly) and bonus allocation (shifting cash to guaranteed bonuses away from cut-able salary). Both tools are now constrained.</li><li><strong>New CBA convergence</strong>: the 20% variance rule limits structural creativity exactly as NFL proration rules limit NFL creativity. The 60% bonus cap limits bonus engineering exactly as NFL signing bonus rules limit concentration.</li><li>First time in history both leagues are operating under philosophically similar structural constraints simultaneously — analysts who understand both systems have a genuine edge in cross-league conversations</li></ul>`
+  },
+  {
+    league: 'both', cat: 'Cross-league', badge: 'niche',
+    title: 'Minimum salary subsidies — the parallel mechanism both leagues use',
+    preview: 'Both leagues subsidize veteran employment through mechanisms that create a gap between team cap cost and player cash earnings.',
+    detail: `<ul><li><strong>NFL VSB</strong>: League pays difference between veteran and rookie minimum. Team gets cap credit at rookie rate. Player earns veteran rate in cash. Gap is approximately $200K-$500K depending on accrued seasons.</li><li><strong>NHL new minimum</strong>: Rising to $1M over 4 years of the new CBA. Contracts at below-new-minimum base salary are automatically revised upward — creating cap hit increases on affected deals without new negotiations.</li><li>Both mechanisms incentivize keeping experienced players employed by reducing the net cost to teams</li><li>Both create gaps between cap hit and actual cash received — understanding this gap is where real financial analysis of roster construction happens</li></ul>`
+  }
+];
+
+let curLeague = 'both';
+let curCat = 'all';
+
+function cats(league) {
+  return [...new Set(
+    KB.filter(d => league === 'both' || d.league === league || d.league === 'both')
+      .map(d => d.cat)
+  )];
+}
+
+function filtered() {
+  return KB.filter(d => {
+    const lm = curLeague === 'both' || d.league === curLeague || d.league === 'both';
+    const cm = curCat === 'all' || d.cat === curCat;
+    return lm && cm;
+  });
+}
+
+function stats(items) {
+  document.getElementById('s-total').textContent = items.length;
+  document.getElementById('s-niche').textContent = items.filter(d => d.badge === 'niche').length;
+  document.getElementById('s-new').textContent = items.filter(d => d.badge === 'new').length;
+}
+
+function renderLeague() {
+  const row = document.getElementById('league-row');
+  row.innerHTML = [
+    ['both', 'Both leagues', ''],
+    ['NHL', 'NHL', 'nhl'],
+    ['NFL', 'NFL', 'nfl']
+  ].map(([val, label, cls]) =>
+    `<button class="toggle-btn ${cls} ${curLeague === val ? 'active' : ''}" onclick="setLeague('${val}')">${label}</button>`
+  ).join('');
+}
+
+function renderCats() {
+  const row = document.getElementById('cat-row');
+  const cs = cats(curLeague);
+  row.innerHTML = `<button class="cat-btn ${curCat === 'all' ? 'active' : ''}" onclick="setCat('all')">All</button>` +
+    cs.map(c => `<button class="cat-btn ${curCat === c ? 'active' : ''}" onclick="setCat('${c.replace(/'/g,"\\'")}')"> ${c}</button>`).join('');
+}
+
+function renderGrid() {
+  const items = filtered();
+  const grid = document.getElementById('grid');
+  if (!items.length) {
+    grid.innerHTML = '<div class="empty">No concepts match this filter.</div>';
+    stats([]);
+    return;
+  }
+  stats(items);
+  grid.innerHTML = items.map((d, i) => {
+    const leagueTag = d.league === 'both' ? 'NFL + NHL' : d.league;
+    const badgeLabel = { niche: 'Niche', new: 'New CBA', core: 'Core' }[d.badge];
+    return `<div class="card" id="c${i}" onclick="toggle(${i})">
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-league-${d.league}">${leagueTag}</span>
+          <span class="tag tag-${d.badge}">${badgeLabel}</span>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-title">${d.title}</div>
+      <div class="card-preview">${d.preview}</div>
+      <div class="card-detail">${d.detail}</div>
+    </div>`;
+  }).join('');
+}
+
+function setLeague(l) {
+  curLeague = l;
+  curCat = 'all';
+  renderLeague();
+  renderCats();
+  renderGrid();
+}
+
+function setCat(c) {
+  curCat = c;
+  renderCats();
+  renderGrid();
+}
+
+function toggle(i) {
+  const card = document.getElementById('c' + i);
+  card.classList.toggle('open');
+}
+
+renderLeague();
+renderCats();
+renderGrid();
+</script>
+</body>
+</html>
